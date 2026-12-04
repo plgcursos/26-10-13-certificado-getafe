@@ -1,7 +1,7 @@
-drop database if exists 02_alquiler_coches;
+drop database if exists 02_alquiler_coches_pablo;
 
-create database 02_alquiler_coches;
-use 02_alquiler_coches;
+create database 02_alquiler_coches_pablo;
+use 02_alquiler_coches_pablo;
 
 create table marcas (
 	id_marca int not null auto_increment,
@@ -20,8 +20,8 @@ create table modelos(
 create table coches(
 	id_coche int not null auto_increment primary key,
     matricula varchar(15) not null unique,
+    precio_alquiler decimal(10,2) not null,
     color varchar(15) not null,
-    precio_alq decimal(10,2) not null,
     fk_modelo int not null,
     foreign key(fk_modelo) references modelos(id_modelo)
 );
@@ -30,15 +30,15 @@ create table clientes(
 	id_cliente int not null auto_increment primary key,
     nombre varchar(45) not null,
     dni varchar(15) not null unique,
-    telefono varchar(15) not null,
-    direccion varchar(45) not null
+    direccion varchar(45) not null,
+    telefono varchar(25) not null
 );
 
 create table reservas(
 	id_reserva int not null auto_increment primary key,
     fecha_inicio date not null,
     fecha_fin date,
-    precio_total decimal(10,2) not null,
+    precio_total decimal(10,2),
     fk_cliente int not null,
     foreign key(fk_cliente) references clientes(id_cliente)
 );
@@ -63,3 +63,4 @@ create table coches_por_reserva(
     foreign key(fk_coche) references coches(id_coche),
     foreign key(fk_reserva) references reservas(id_reserva)
 );
+

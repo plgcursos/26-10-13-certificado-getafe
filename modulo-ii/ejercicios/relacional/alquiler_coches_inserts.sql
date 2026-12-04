@@ -1,4 +1,4 @@
-use 02_alquiler_coches;
+use 02_alquiler_coches_pablo;
 
 LOCK TABLES `marcas` WRITE;
 /*!40000 ALTER TABLE `marcas` DISABLE KEYS */;
@@ -16,15 +16,9 @@ INSERT INTO `modelos` VALUES (1,'500',1),(2,'Grande Punto',1),(3,'Punto Evo',1),
 /*!40000 ALTER TABLE `modelos` ENABLE KEYS */;
 UNLOCK TABLES;
 
-LOCK TABLES plazas_garaje WRITE;
-/*!40000 ALTER TABLE plazas_garaje DISABLE KEYS */;
-insert into plazas_garaje (descripcion) values('Plaza 1 - 1'), ('Plaza 1 - 2'), ('Plaza 1 - 3'), ('Plaza 1 - 4'), ('Plaza 1 - 5'), ('Plaza 1 - 6'), ('Plaza 1 - 7'), ('Plaza 1 - 8'), ('Plaza 1 - 9'), ('Plaza 1 - 10'), ('Plaza 1 - 11'), ('Plaza 1 - 12'), ('Plaza 1 - 13'), ('Plaza 1 - 14'), ('Plaza 1 - 15'), ('Plaza 1 - 16'), ('Plaza 1 - 17'), ('Plaza 1 - 18'), ('Plaza 1 - 19'), ('Plaza 2 - 35'), ('Plaza 2 - 36'), ('Plaza 2 - 37'), ('Plaza 2 - 38'), ('Plaza 2 - 39'), ('Plaza 2 - 40'), ('Plaza 2 - 41'), ('Plaza 2 - 42'), ('Plaza 2 - 43'), ('Plaza 2 - 44'), ('Plaza 2 - 45'), ('Plaza 2 - 46'), ('Plaza 3 - 5'), ('Plaza 3 - 6'), ('Plaza 3 - 7'), ('Plaza 3 - 8'), ('Plaza 3 - 9'), ('Plaza 3 - 10'), ('Plaza 3 - 11'), ('Plaza 3 - 12'), ('Plaza 3 - 13'), ('Plaza 3 - 14'), ('Plaza 3 - 15'), ('Plaza 3 - 16'), ('Plaza 3 - 17'), ('Plaza 3 - 18'); 
-/*!40000 ALTER TABLE plazas_garaje ENABLE KEYS */;
-UNLOCK TABLES;
-
 LOCK TABLES coches WRITE;
 /*!40000 ALTER TABLE coches DISABLE KEYS */;
-insert into coches values(NULL,'4647GJF', 75, 'BLANCO PERLA', 46, 6), (NULL,'8263LHJ', 75, 'GRIS PARDO', 46, 16), (NULL,'7203HCC', 75, 'AZUL', 46, 17), (NULL,'6845CDG', 75, 'VERDE', 46, 27), (NULL,'4745LKB', 58, 'AZUL', 55, 1), (NULL,'9451GBJ', 58, 'BURDEOS', 55, 3), (NULL,'9436MFK', 58, 'BRONCE', 55, 21), (NULL,'7418FLH', 58, 'GRIS CENIZA', 55, 30), (NULL,'7071BGB', 89, 'BRONCE', 110, 7), (NULL,'7545JKL', 89, 'VERDE', 110, 18), (NULL,'5728GHC', 89, 'GRIS CENIZA', 110, 23), (NULL,'0815JBJ', 75, 'VERDE', 112, 12), (NULL,'9113DDJ', 75, 'ROJO', 112, 20), (NULL,'9452CMC', 75, 'GRIS CENIZA', 112, 26), (NULL,'0995LNM', 58, 'BURDEOS', 334, 4), (NULL,'7669CKN', 58, 'BLANCO MATE', 334, 22), (NULL,'0207JMD', 58, 'VERDE', 334, 24), (NULL,'9616FJL', 58, 'BLANCO MATE', 367, 11), (NULL,'7419LMB', 58, 'BLANCO PERLA', 367, 14), (NULL,'8211MFJ', 42.5, 'NEGRO', 368, 8), (NULL,'7473KDB', 42.5, 'BLANCO PERLA', 368, 9), (NULL,'0062BBG', 42.5, 'GRIS CENIZA', 368, 15), (NULL,'8727BJB', 42.5, 'AZUL', 368, 28), (NULL,'3469JCL', 42.5, 'AZUL', 368, 29), (NULL,'2253FHM', 110, 'BLANCO MATE', 540, 5), (NULL,'1257BGJ', 110, 'AZUL', 540, 10), (NULL,'2033DMG', 110, 'BLANCO PERLA', 540, 13), (NULL,'0001MMK', 42.5, 'BLANCO MATE', 699, 2), (NULL,'8785CFF', 42.5, 'VERDE', 699, 19), (NULL,'9373DGM', 42.5, 'ROJO', 699, 25); 
+insert into coches values(NULL, '4647GJF', 75, 'BLANCO PERLA', 6), (NULL, '8263LHJ', 75, 'GRIS PARDO', 16), (NULL, '7203HCC', 75, 'AZUL', 17), (NULL, '6845CDG', 75, 'VERDE', 27), (NULL, '4745LKB', 58, 'AZUL', 1), (NULL, '9451GBJ', 58, 'BURDEOS', 3), (NULL, '9436MFK', 58, 'BRONCE', 21), (NULL, '7418FLH', 58, 'GRIS CENIZA', 30), (NULL, '7071BGB', 89, 'BRONCE', 7), (NULL, '7545JKL', 89, 'VERDE', 18), (NULL, '5728GHC', 89, 'GRIS CENIZA', 23), (NULL, '0815JBJ', 75, 'VERDE', 12), (NULL, '9113DDJ', 75, 'ROJO', 20), (NULL, '9452CMC', 75, 'GRIS CENIZA', 26), (NULL, '0995LNM', 58, 'BURDEOS', 4), (NULL, '7669CKN', 58, 'BLANCO MATE', 22), (NULL, '0207JMD', 58, 'VERDE', 24), (NULL, '9616FJL', 58, 'BLANCO MATE', 11), (NULL, '7419LMB', 58, 'BLANCO PERLA', 14), (NULL, '8211MFJ', 42.5, 'NEGRO', 8), (NULL, '7473KDB', 42.5, 'BLANCO PERLA', 9), (NULL, '0062BBG', 42.5, 'GRIS CENIZA', 15), (NULL, '8727BJB', 42.5, 'AZUL', 28), (NULL, '3469JCL', 42.5, 'AZUL', 29), (NULL, '2253FHM', 110, 'BLANCO MATE', 5), (NULL, '1257BGJ', 110, 'AZUL', 10), (NULL, '2033DMG', 110, 'BLANCO PERLA', 13), (NULL, '0001MMK', 42.5, 'BLANCO MATE', 2), (NULL, '8785CFF', 42.5, 'VERDE', 19), (NULL, '9373DGM', 42.5, 'ROJO', 25);
 /*!40000 ALTER TABLE coches ENABLE KEYS */;
 UNLOCK TABLES;
 
@@ -52,5 +46,6 @@ join reservas on fk_reserva=id_reserva
 join coches on fk_coche = id_coche
 set precio = datediff(fecha_fin, fecha_inicio) *precio_alquiler;
 UNLOCK TABLES;
+
 
 
