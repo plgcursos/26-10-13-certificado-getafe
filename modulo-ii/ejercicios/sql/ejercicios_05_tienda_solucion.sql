@@ -19,6 +19,7 @@
 select count(distinct fk_fabricante) cant
 from productos;
 
+
 -- Calcula la media del precio de todos los productos.
 -- Calcula el precio más barato de todos los productos.
 -- Calcula el precio más caro de todos los productos.
@@ -31,6 +32,11 @@ from productos;
 -- Calcula el precio más caro de todos los productos del fabricante Asus.
 -- Calcula la suma de todos los productos del fabricante Asus.
 -- Muestra el precio máximo, precio mínimo, precio medio y el número total de productos que tiene el fabricante Crucial.
+select fabricante, count(id_producto) cant, max(precio) precio_max, min(precio) precio_min, avg(precio) precio_medio
+from fabricantes
+join productos on id_fabricante = fk_fabricante
+where fabricante = "Crucial";
+
 -- Muestra el número total de productos que tiene cada uno de los fabricantes. El listado también debe incluir los fabricantes que no tienen ningún producto. El resultado mostrará dos columnas, una con el nombre del fabricante y otra con el número de productos que tiene. Ordene el resultado descendentemente por el número de productos.
 -- Muestra el precio máximo, precio mínimo y precio medio de los productos de cada uno de los fabricantes. El resultado mostrará el nombre del fabricante junto con los datos que se solicitan.
 -- Muestra el precio máximo, precio mínimo, precio medio y el número total de productos de los fabricantes que tienen un precio medio superior a 200€. No es necesario mostrar el nombre del fabricante, con el código del fabricante es suficiente.
@@ -41,5 +47,8 @@ from productos;
 -- Lista el precio medio los productos de cada fabricante, mostrando solamente el nombre del fabricante.
 -- Lista los nombres de los fabricantes cuyos productos tienen un precio medio mayor o igual a 150€.
 -- Devuelve un listado con los nombres de los fabricantes que tienen 2 o más productos.
--- Devuelve un listado con los nombres de los fabricantes y el número de productos que tiene cada uno con un precio superior o igual a 220 €. No es necesario mostrar el nombre de los fabricantes que no tienen productos que cumplan la condición.
+-- Devuelve un listado con los nombres de los fabricantes y el número de productos que tiene cada uno 
+    -- con un precio superior o igual a 220 €. 
+    -- No es necesario mostrar el nombre de los fabricantes que no tienen productos que cumplan la condición.
+
 
